@@ -1,0 +1,52 @@
+<!-- Створіть файл HTML з елементом <script>.
+•  Використовуйте fetch для завантаження JSON-файлу з вашими даними (ім'я, вік, хобі).
+•  Розпарсіть JSON-файл за допомогою JSON.parse().
+•  Використовуйте document.createElement() для створення елементів HTML, що відображають ваші дані. -->
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Рівень 1 Завдання 1</title>
+</head>
+<body>
+    <h1>Дані про себе</h1>
+
+    <div id="result"></div>
+
+    <script>
+        fetch("my_data.json")
+            .then(response => response.text())
+            .then(text => {
+                let data = JSON.parse(text);
+
+                let result = document.getElementById("result");
+
+                let name = document.createElement("p");
+                name.textContent = "Ім'я: " + data.name;
+
+                let age = document.createElement("p");
+                age.textContent = "Вік: " + data.age;
+
+                let hobbiesTitle = document.createElement("p");
+                hobbiesTitle.textContent = "Хобі:";
+
+                let hobbiesList = document.createElement("ul");
+
+                for (let hobby of data.hobbies) {
+                    let li = document.createElement("li");
+                    li.textContent = hobby;
+                    hobbiesList.appendChild(li);
+                }
+
+                result.appendChild(name);
+                result.appendChild(age);
+                result.appendChild(hobbiesTitle);
+                result.appendChild(hobbiesList);
+            })
+            .catch(error => {
+                console.log("Помилка завантаження JSON:", error);
+            });
+    </script>
+</body>
+</html>

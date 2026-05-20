@@ -1,0 +1,91 @@
+<!-- 3.Створіть веб-додаток для відстеження фільмів. Додайте можливість додавання нових фільмів та їхню рецензію. -->
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Рівень 3 Завдання 3</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function App() {
+            const [movies, setMovies] = React.useState([
+                {
+                    title: "Interstellar",
+                    review: "Цікавий науково-фантастичний фільм з гарною історією."
+                },
+                {
+                    title: "Inception",
+                    review: "Фільм із незвичайним сюжетом та цікавими ідеями."
+                }
+            ]);
+
+            const [title, setTitle] = React.useState("");
+            const [review, setReview] = React.useState("");
+
+            function addMovie() {
+                if (title.trim() === "" || review.trim() === "") {
+                    alert("Заповніть назву фільму та рецензію");
+                    return;
+                }
+
+                let newMovie = {
+                    title: title,
+                    review: review
+                };
+
+                setMovies([...movies, newMovie]);
+
+                setTitle("");
+                setReview("");
+            }
+
+            return (
+                <div>
+                    <h1>Відстеження фільмів</h1>
+
+                    <h2>Додати новий фільм</h2>
+
+                    <input
+                        type="text"
+                        placeholder="Назва фільму"
+                        value={title}
+                        onChange={(event) => setTitle(event.target.value)}
+                    />
+
+                    <br></br>
+
+                    <textarea
+                        placeholder="Рецензія"
+                        value={review}
+                        onChange={(event) => setReview(event.target.value)}
+                    ></textarea>
+
+                    <br></br>
+
+                    <button onClick={addMovie}>Додати фільм</button>
+
+                    <h2>Список фільмів</h2>
+
+                    {movies.map((movie, index) => (
+                        <div key={index}>
+                            <h3>{movie.title}</h3>
+                            <p>{movie.review}</p>
+                            <hr />
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<App />);
+    </script>
+</body>
+</html>

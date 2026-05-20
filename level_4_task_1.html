@@ -1,0 +1,139 @@
+<!-- 3.Створіть веб-додаток для відстеження фільмів. Додайте можливість додавання нових фільмів та їхню рецензію.
+Створіть новий компонент в який інтегруйте роботу з публічним API (наприклад, JSONPlaceholder) та виведіть реальні дані на вашому веб-сайті. 
+Інформація має бути дотичною до вашого завдання з рівня 3. -->
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Рівень 4 Завдання 1</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function ApiMovies() {
+            const [apiMovies, setApiMovies] = React.useState([]);
+
+            function loadMovies() {
+                fetch("https://api.tvmaze.com/search/shows?q=star")
+                    .then(response => response.json())
+                    .then(data => {
+                        setApiMovies(data);
+                    })
+                    .catch(error => {
+                        console.log("Помилка завантаження даних:", error);
+                    });
+            }
+
+            return (
+                <div>
+                    <h2>Фільми та серіали з публічного API</h2>
+
+                    <button onClick={loadMovies}>Завантажити дані з API</button>
+
+                    {apiMovies.map((item, index) => (
+                        <div key={index}>
+                            <h3>{item.show.name}</h3>
+                            <p>
+                                Рейтинг: {
+                                    item.show.rating.average === null
+                                        ? "немає даних"
+                                        : item.show.rating.average
+                                }
+                            </p>
+                            <p>
+                                Жанри: {
+                                    item.show.genres.length === 0
+                                        ? "немає даних"
+                                        : item.show.genres.join(", ")
+                                }
+                            </p>
+                            <hr />
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        function App() {
+            const [movies, setMovies] = React.useState([
+                {
+                    title: "Interstellar",
+                    review: "Цікавий науково-фантастичний фільм з гарною історією."
+                },
+                {
+                    title: "Inception",
+                    review: "Фільм із незвичайним сюжетом та цікавими ідеями."
+                }
+            ]);
+
+            const [title, setTitle] = React.useState("");
+            const [review, setReview] = React.useState("");
+
+            function addMovie() {
+                if (title.trim() === "" || review.trim() === "") {
+                    alert("Заповніть назву фільму та рецензію");
+                    return;
+                }
+
+                let newMovie = {
+                    title: title,
+                    review: review
+                };
+
+                setMovies([...movies, newMovie]);
+
+                setTitle("");
+                setReview("");
+            }
+
+            return (
+                <div>
+                    <h1>Веб-додаток для відстеження фільмів</h1>
+
+                    <h2>Додати новий фільм</h2>
+
+                    <input
+                        type="text"
+                        placeholder="Назва фільму"
+                        value={title}
+                        onChange={(event) => setTitle(event.target.value)}
+                    />
+
+                    <br></br>
+
+                    <textarea
+                        placeholder="Рецензія"
+                        value={review}
+                        onChange={(event) => setReview(event.target.value)}
+                    ></textarea>
+
+                    <br></br>
+
+                    <button onClick={addMovie}>Додати фільм</button>
+
+                    <h2>Мої фільми</h2>
+
+                    {movies.map((movie, index) => (
+                        <div key={index}>
+                            <h3>{movie.title}</h3>
+                            <p>{movie.review}</p>
+                            <hr />
+                        </div>
+                    ))}
+
+                    <ApiMovies />
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<App />);
+    </script>
+</body>
+</html>

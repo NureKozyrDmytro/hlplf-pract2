@@ -1,0 +1,69 @@
+<!-- Напишіть програму, яка приймає JSON-рядок в якості вхідних даних і розбиває його на окремі елементи (об'єкти, масиви, значення).
+• Використовуйте вбудовані функції мови програмування для роботи з JSON.
+• Виведіть результат у зручному форматі (наприклад, деревоподібна структура, таблиця). -->
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Рівень 2 Завдання 1</title>
+</head>
+<body>
+    <h1>Парсер JSON</h1>
+
+    <textarea id="jsonInput" rows="10" cols="60">
+{
+    "name": "Dmytro",
+    "age": 18,
+    "skills": ["HTML", "CSS", "JavaScript"],
+    "student": true
+}
+    </textarea>
+
+    <br><br>
+
+    <button onclick="parseJson()">Розпарсити JSON</button>
+
+    <h2>Результат:</h2>
+    <pre id="result"></pre>
+
+    <script>
+        function showJsonTree(data, indent = 0) {
+            let result = "";
+            let spaces = " ".repeat(indent);
+
+            if (Array.isArray(data)) {
+                result += spaces + "Масив:\n";
+
+                for (let i = 0; i < data.length; i++) {
+                    result += spaces + "[" + i + "] ";
+                    result += showJsonTree(data[i], indent + 4);
+                }
+            } else if (typeof data === "object" && data !== null) {
+                result += spaces + "Об'єкт:\n";
+
+                for (let key in data) {
+                    result += spaces + key + ": ";
+                    result += showJsonTree(data[key], indent + 4);
+                }
+            } else {
+                result += data + " (" + typeof data + ")\n";
+            }
+
+            return result;
+        }
+
+        function parseJson() {
+            let input = document.getElementById("jsonInput").value;
+            let result = document.getElementById("result");
+
+            try {
+                let data = JSON.parse(input);
+                result.textContent = showJsonTree(data);
+            } catch (error) {
+                result.textContent = "Помилка: введений текст не є правильним JSON";
+            }
+        }
+    </script>
+</body>
+</html>
